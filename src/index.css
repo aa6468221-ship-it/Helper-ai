@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.55);
+}
+
+/* Markdown academic prose styling */
+.helper-prose {
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  color: inherit;
+  max-width: 72ch;
+}
+
+.helper-prose > *:first-child {
+  margin-top: 0;
+}
+.helper-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.helper-prose h1 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+.helper-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 1.35rem;
+  margin-bottom: 0.55rem;
+  line-height: 1.35;
+}
+.helper-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  margin-top: 1.15rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+.helper-prose p {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+.helper-prose ul {
+  list-style-type: disc;
+  padding-left: 1.45rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.helper-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.45rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.helper-prose li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  padding-left: 0.15rem;
+}
+.helper-prose li > ul,
+.helper-prose li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.helper-prose strong {
+  font-weight: 600;
+}
+.helper-prose blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-style: normal;
+}
+.helper-prose hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+}
+.helper-prose a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dark .helper-prose a {
+  color: #60a5fa;
+}
+.helper-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.32rem;
+  background-color: rgba(148, 163, 184, 0.16);
+}
+.helper-prose .table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.helper-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.helper-prose th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.6rem 0.85rem;
+  background-color: rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.helper-prose td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.helper-prose tr:last-child td {
+  border-bottom: 0;
+}
+.helper-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.65rem 0;
+  margin: 0.75rem 0;
+}
+
+/* Thinking pulse dot strictly for real active streaming */
+@keyframes helperStreamPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  animation: helperStreamPulse 0.9s ease-in-out infinite;
+}
+
+/* Clean print rules for papers, notes, and reports */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

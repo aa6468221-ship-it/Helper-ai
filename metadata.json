@@ -1,0 +1,6 @@
+{
+  "name": "HELPER",
+  "description": "Your personal AI study assistant. Learn any subject, search the web and educational images, analyze uploaded documents and notes, generate exam papers, attempt interactive exams, and track your academic progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
